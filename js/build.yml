@@ -1,0 +1,27 @@
+name: Portfolio Build
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Portfolio
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Verify portfolio files
+        run: |
+          test -f index.html
+          test -d assets
+          test -d css
+          test -d js
+
+      - name: Build successful
+        run: echo "Portfolio build completed successfully!"
